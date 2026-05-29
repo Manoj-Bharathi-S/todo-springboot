@@ -1,6 +1,8 @@
 package com.learning.ToDo;
 
 import com.learning.ToDo.models.ToDo;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -13,6 +15,10 @@ import java.util.List;
 @RestController
 //@RequestMapping("/api/v1")
 @Slf4j
+@ApiResponses(value = {
+        @ApiResponse(responseCode = "200",description = "Operation Successful"),
+        @ApiResponse(responseCode = "404",description = "Operation Failed")
+})
 public class ToDoController {
     @GetMapping("/")
     String hello(){

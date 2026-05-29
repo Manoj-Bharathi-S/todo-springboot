@@ -19,8 +19,15 @@ curl -X DELETE http://localhost:8080/did/202
 ```
 curl -X PUT http://localhost:8080/update -H "Content-Type: application/json" -d "{\"description\":\"help\",\"id\":159,\"isCompleted\":true,\"title\":\"helped\"}"
 ```
-
-
+### Validations - Spring Boot Starter Validation
+helps to validate the input
+@NotNull
+@NotBlank
+@Email
+@Pattern
+@Min(value = 3)
+@Max(value = 100)
+@Size(min = 3,max = 100)
 
 ### Lombok
 Helps to do setters and getters without writing manual code
@@ -41,3 +48,20 @@ public Todo(){}
 
 
 ### Logger - SLF4J API Module
+@Slf4j
+log.info("Item not found");
+log.warn("Item not found");
+log.error("Item not found");
+
+
+### Swagger - .SpringDoc OpenAPI Starter WebMVC UI
+helps to make the documentation easier
+## @ApiResponses - map the status codes to what operation they mean on the project
+## @ApiResponse - map individual status code
+@ApiResponses(value = {
+@ApiResponse(responseCode = "200",description = "Operation Successful"),
+@ApiResponse(responseCode = "404",description = "Operation Failed")
+})
+
+@Schema() - gives example of data in the documentation
+@Schema(name = "title",example = "Your task")

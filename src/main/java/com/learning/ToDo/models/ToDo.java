@@ -1,5 +1,6 @@
 package com.learning.ToDo.models;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -17,18 +18,13 @@ public class ToDo {
     @GeneratedValue
     long id;
     @NotBlank
-//    @Size(min=3,max=100)
-//    @Min(value = 3)
-//    @Max(value = 100)
     @NotNull
+    @Schema(name = "title",example = "Your task")
     String title;
     @NotBlank
     @NotNull
     String description;
     Boolean isCompleted;
-//    @Email
-//    String email;
-//    @Pattern(regexp = "^[0-9]{10}$")
-//    int phone;
+
 
 }
