@@ -2,6 +2,7 @@ package com.learning.ToDo;
 
 import com.learning.ToDo.models.ToDo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -67,6 +68,11 @@ public class ToDoController {
     @GetMapping("/anc")
     ResponseEntity<List<ToDo>> getInCompleted(){
         return new ResponseEntity<>(todoService.getInCompleted(),HttpStatus.OK);
+    }
+
+    @GetMapping("/page")
+    ResponseEntity<Page<ToDo>> getTodoByPage(@RequestParam int page, @RequestParam int size){
+        return new ResponseEntity<>(todoService.getPagedTodos(page,size),HttpStatus.OK);
     }
 
 }
