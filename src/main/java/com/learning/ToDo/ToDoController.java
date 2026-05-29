@@ -1,6 +1,7 @@
 package com.learning.ToDo;
 
 import com.learning.ToDo.models.ToDo;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -10,6 +11,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+//@RequestMapping("/api/v1")
+@Slf4j
 public class ToDoController {
     @GetMapping("/")
     String hello(){
@@ -30,6 +33,9 @@ public class ToDoController {
         }
         catch (RuntimeException exception){
             ToDo ToDo = null;
+            log.info("Item not found");
+//            log.warn("Item not found");
+//            log.error("Item not found");
             return new ResponseEntity<>(ToDo, HttpStatus.NOT_FOUND);
         }
 //        return new ResponseEntity<>(todoService.getTodo(id), HttpStatus.OK);
