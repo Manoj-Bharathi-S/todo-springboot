@@ -21,9 +21,6 @@ public class ToDo {
     @NotNull
     @Schema(name = "title",example = "Your task")
     String title;
-    @NotBlank
-    @NotNull
-    String description;
     Boolean isCompleted;
 
 

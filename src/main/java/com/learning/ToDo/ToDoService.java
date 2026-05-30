@@ -1,6 +1,7 @@
 package com.learning.ToDo;
 
 import com.learning.ToDo.models.ToDo;
+import com.learning.ToDo.repository.TodoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -56,4 +57,6 @@ public class ToDoService {
         Pageable pageable = PageRequest.of(page,size);
         return todoRepository.findAll(pageable);
     }
+
+
 }

@@ -34,6 +34,7 @@ Helps to do setters and getters without writing manual code
 @Data - does the getters and setters
 @Setter - does the setter only
 @Getter - does the getter only
+@Builder - allows to create objects of classes with auto generated value
 
 @AllArgsConstructor - creates a constructor with all the inputs
 above replaces the below code
@@ -54,14 +55,26 @@ log.warn("Item not found");
 log.error("Item not found");
 
 
-### Swagger - .SpringDoc OpenAPI Starter WebMVC UI
+### Swagger - SpringDoc OpenAPI Starter WebMVC UI
 helps to make the documentation easier
 ## @ApiResponses - map the status codes to what operation they mean on the project
 ## @ApiResponse - map individual status code
+
+```
 @ApiResponses(value = {
 @ApiResponse(responseCode = "200",description = "Operation Successful"),
 @ApiResponse(responseCode = "404",description = "Operation Failed")
 })
+```
 
 @Schema() - gives example of data in the documentation
+```
 @Schema(name = "title",example = "Your task")
+```
+
+
+## Spring Security - Spring Boot Starter Security
+Provides security features for the API
+In latest version of spring security works without explicitly defining the filter configuration
+By default it provides basic auth where username & password are defined in properties
+

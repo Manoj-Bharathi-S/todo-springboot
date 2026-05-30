@@ -1,4 +1,4 @@
-package com.learning.ToDo;
+package com.learning.ToDo.repository;
 
 import com.learning.ToDo.models.ToDo;
 import org.springframework.data.jpa.repository.JpaRepository;
